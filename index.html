@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Intro</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: black;
+        overflow: hidden;
+        width: 100vw;
+        height: 100vh;
+    }
+
+    /* Spinner */
+    #spinner {
+        position: absolute;
+        bottom: 20px;
+        right: 25px;
+        width: 45px;
+        height: 45px;
+        border: 5px solid rgba(255,255,255,0.2);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        opacity: 1;
+        transition: opacity 1s;
+        z-index: 10;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    /* Vídeo SEM player */
+    #introVideo {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity 3s;
+        display: none;
+        pointer-events: none; /* impede interação */
+    }
+</style>
+</head>
+
+<body>
+
+<div id="spinner"></div>
+
+<video id="introVideo" playsinline preload="auto">
+    <source src="https://files.catbox.moe/etlryv.mp4" type="video/mp4">
+</video>
+
+<script>
+    const video = document.getElementById("introVideo");
+    const spinner = document.getElementById("spinner");
+
+    // Some spinner inicial
+    setTimeout(() => {
+        spinner.style.opacity = 0;
+    }, 1500);
+
+    // Inicia vídeo após 3s
+    setTimeout(() => {
+        video.style.display = "block";
+        video.volume = 1;
+        video.play();
+        video.style.opacity = 1;
+    }, 3000);
+
+    // Quando o vídeo acabar
+    video.addEventListener("ended", () => {
+        video.style.opacity = 0;
+
+        setTimeout(() => {
+            video.style.display = "none";
+            spinner.style.opacity = 1;
+        }, 3000);
+    });
+</script>
+
+</body>
+</html>
